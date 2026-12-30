@@ -58,6 +58,8 @@
         return "Demo";
       case "source":
         return "Source";
+      case "research":
+        return "Research";
       default:
         return escapeHtml(status || "");
     }
@@ -362,7 +364,12 @@
   }
 
   function renderCertificates(data) {
-    const certs = Array.isArray(data && data.certificates) ? data.certificates : [];
+    const allCerts = Array.isArray(data && data.certificates) ? data.certificates : [];
+    // Only certificates explicitly marked `featured: true` show on the public
+    // site — everything else (e.g. single-topic language certs, non-cybersecurity
+    // awards) stays fully intact in the data and can be re-featured any time from
+    // the admin panel, it just isn't part of the public "best of" selection.
+    const certs = allCerts.filter((c) => c.featured === true);
     if (!certs.length) {
       return `
         <h2 class="section-heading"><span class="section-heading__tag">06</span>Certificates</h2>
@@ -376,7 +383,7 @@
       if (cat && categories.indexOf(cat) === -1) categories.push(cat);
     });
 
-    const filtersHtml = categories.length
+    const filtersHtml = categories.length > 1
       ? `
       <div class="cert-filters" role="group" aria-label="Filter certificates by category">
         <button type="button" class="filter-pill is-active" data-category="all">All</button>

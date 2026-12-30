@@ -869,6 +869,26 @@
         var value = source[f.key];
         var inputEl;
         var datalistEl = null;
+
+        if (f.type === "boolean") {
+          // A checkbox reads/writes a real boolean, not a string, so it's
+          // handled as its own compact inline row rather than the generic
+          // stacked label+input wrapper the other field types share.
+          inputEl = document.createElement("input");
+          inputEl.type = "checkbox";
+          inputEl.checked = value === true;
+          var boolWrap = document.createElement("label");
+          boolWrap.className = "field field--checkbox";
+          boolWrap.appendChild(inputEl);
+          var boolLabel = document.createElement("span");
+          boolLabel.className = "field__label";
+          boolLabel.textContent = f.label;
+          boolWrap.appendChild(boolLabel);
+          formEl.appendChild(boolWrap);
+          inputs[f.key] = { el: inputEl, errEl: null, field: f };
+          return;
+        }
+
         if (f.type === "textarea") {
           inputEl = document.createElement("textarea");
           inputEl.value = value || "";
@@ -997,6 +1017,12 @@
 
         fields.forEach(function (f) {
           var rec = inputs[f.key];
+
+          if (f.type === "boolean") {
+            result[f.key] = rec.el.checked;
+            return;
+          }
+
           var val = rec.el.value.trim();
           rec.errEl.hidden = true;
           rec.el.classList.remove("has-error");
@@ -1320,12 +1346,17 @@
             { value: "live", label: "Live" },
             { value: "demo", label: "Demo" },
             { value: "source", label: "Source" },
+            { value: "research", label: "Research" },
           ],
         },
         { key: "initials", label: "Logo initials", placeholder: "e.g. NS" },
         { key: "description", label: "Description", type: "textarea", required: true },
         { key: "tech", label: "Tech tags (comma separated)", type: "tags" },
-        { key: "link", label: "Project / repo link", type: "url", required: true },
+        {
+          key: "link",
+          label: "Project / repo link (leave blank if there isn't one yet)",
+          type: "url",
+        },
       ],
     });
   }
@@ -1422,7 +1453,7 @@
     panelHeading(
       container,
       "Certificates",
-      "Shown as cards with a credential file hosted directly in this repo — PDF or image, no external link needed. Categories power the filter pills above the grid on the public site; the ↑/↓ buttons reorder a certificate within its own category only."
+      "Shown as cards with a credential file hosted directly in this repo — PDF or image, no external link needed. Categories power the filter pills above the grid on the public site; the ↑/↓ buttons reorder a certificate within its own category only. Only certificates checked \"Featured\" appear on the public site — everything else stays saved here, un-shown, so the page doesn't turn into a wall of every certificate you've ever earned."
     );
     createObjectListEditor({
       container: container,
@@ -1437,12 +1468,19 @@
         return i.name;
       },
       subLabelFn: function (i) {
-        return [i.issuer, i.date].filter(Boolean).join(" · ");
+        var bits = [i.issuer, i.date].filter(Boolean);
+        var text = bits.join(" · ");
+        return i.featured === true ? "★ Featured · " + text : text;
       },
       fields: [
         { key: "name", label: "Certificate name", required: true },
         { key: "issuer", label: "Issuer", required: true },
         { key: "date", label: "Date", required: true, placeholder: "YYYY-MM" },
+        {
+          key: "featured",
+          label: "Featured on public site",
+          type: "boolean",
+        },
         {
           key: "category",
           label: "Category",

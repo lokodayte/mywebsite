@@ -370,6 +370,11 @@ p:last-child {
   color: var(--text-muted);
   background: var(--surface-alt);
 }
+.badge--research {
+  color: #6b4fa8;
+  border-color: rgba(107, 79, 168, 0.4);
+  background: rgba(107, 79, 168, 0.1);
+}
 
 .pill-row {
   display: flex;
