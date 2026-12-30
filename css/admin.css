@@ -118,6 +118,18 @@
 .field--narrow {
   flex: 0 1 120px;
 }
+.field--checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.field--checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
 .field__label {
   font-family: var(--font-mono);
   font-size: 0.75rem;
