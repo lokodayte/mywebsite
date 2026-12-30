@@ -3,7 +3,7 @@
     "name": "Boris Sargsyan",
     "role": "Cybersecurity Student — Marist University",
     "tagline": "Studying how systems break, so I can build the ones that don't.",
-    "intro": "Cybersecurity student at Marist University and an IBM Z Student Ambassador, originally from Yerevan, Armenia, and a recent IB Diploma graduate of UWC Dilijan. I've built and secured the live voting system for the Marist Computing Conference, shipped sites for an external client and for 70%+ of UWC Dilijan students, and I'm currently doing undergraduate research on scoring CVEs by relevance using LLMs and MITRE ATT&CK.",
+    "intro": "Cybersecurity student at Marist University and an IBM Z Student Ambassador, originally from Stepanakert, Artsakh, and a recent IB Diploma graduate of UWC Dilijan. I've built and secured the live voting system for the Marist Computing Conference, shipped sites for an external client and for 70%+ of UWC Dilijan students, and I'm currently doing undergraduate research on scoring CVEs by relevance using LLMs and MITRE ATT&CK.",
     "status": "Available for internships",
     "ctas": [
       {
@@ -71,7 +71,7 @@
       "title": "People's Choice Voting Site — Marist Computing Conference",
       "status": "live",
       "initials": "PC",
-      "description": "Built and secured the live voting site for the Marist Computing Conference's People's Choice Awards — attendees vote through a single QR code, no login required. Blocked repeat voting with signed device cookies, database-level duplicate checks, and rate limiting, then verified the safeguards by firing 25 simultaneous test votes and confirming only one was counted.",
+      "description": "Built and secured the live voting site for the Marist Computing Conference's People's Choice Awards. Attendees vote through a single QR code with no login required. I blocked repeat voting with signed device cookies, database-level duplicate checks, and rate limiting, then verified the safeguards by firing 25 simultaneous test votes and confirming only one was counted.",
       "tech": [
         "Next.js",
         "PostgreSQL (Neon)",
@@ -84,7 +84,7 @@
       "title": "VPRSS — Vulnerability Prioritization Relevancy Scoring System",
       "status": "research",
       "initials": "VP",
-      "description": "Undergraduate research at Marist University building a system that ranks CVEs by how relevant each one actually is to a given organization, rather than by generic severity alone — using large language models to connect raw CVE data and threat-intelligence reports to the MITRE ATT&CK framework so security teams can prioritize what matters to them specifically.",
+      "description": "Undergraduate research at Marist University on a system that scores CVEs by how relevant each one is to a specific organization, rather than by generic severity alone. It uses large language models to map CVE data and threat-intelligence reports onto the MITRE ATT&CK framework, helping security teams prioritize what actually matters to them.",
       "tech": [
         "LLMs",
         "MITRE ATT&CK",
